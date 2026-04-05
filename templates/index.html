@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudShield AI - Adaptive Transaction Monitoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>FraudShield AI</span>
+                </div>
+                <nav class="nav">
+                    <a href="#dashboard" class="nav-link active">Dashboard</a>
+                    <a href="#monitoring" class="nav-link">Monitoring</a>
+                    <a href="#analytics" class="nav-link">Analytics</a>
+                    <a href="#about" class="nav-link">About</a>
+                </nav>
+                <div class="header-actions">
+                    <div class="status-indicator">
+                        <span class="status-dot"></span>
+                        <span>System Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section / About Platform -->
+    <section id="about" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Adaptive Transaction Monitoring
+                        <span class="gradient-text">Powered by Deep Reinforcement Learning</span>
+                    </h1>
+                    <p class="hero-description">
+                        FraudShield AI leverages cutting-edge Deep Q-Network (DQN) algorithms to provide real-time, 
+                        adaptive fraud detection for financial transactions. Our system learns and evolves continuously, 
+                        adjusting detection thresholds dynamically based on emerging fraud patterns.
+                    </p>
+                    <div class="hero-features">
+                        <div class="feature-card">
+                            <i class="fas fa-brain"></i>
+                            <h3>Deep Learning</h3>
+                            <p>DQN algorithm trained on 6.3M+ transactions from PaySim dataset</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-sync-alt"></i>
+                            <h3>Adaptive Thresholds</h3>
+                            <p>Self-adjusting detection sensitivity based on real-time fraud patterns</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-bolt"></i>
+                            <h3>Real-Time Detection</h3>
+                            <p>Instant fraud classification with confidence scoring</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Performance Metrics</h3>
+                            <p>Live precision, recall, and F1-score tracking</p>
+                        </div>
+                    </div>
+                    <div class="hero-cta">
+                        <a href="#monitoring" class="btn btn-primary btn-lg">
+                            Start Monitoring
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#analytics" class="btn btn-secondary btn-lg">
+                            View Analytics
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="neural-network-animation">
+                        <div class="network-node node-1"></div>
+                        <div class="network-node node-2"></div>
+                        <div class="network-node node-3"></div>
+                        <div class="network-node node-4"></div>
+                        <div class="network-node node-5"></div>
+                        <div class="connection conn-1"></div>
+                        <div class="connection conn-2"></div>
+                        <div class="connection conn-3"></div>
+                        <div class="connection conn-4"></div>
+                        <div class="connection conn-5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">System Dashboard</h2>
+                <p class="section-subtitle">Real-time overview of fraud detection performance</p>
+            </div>
+
+            <!-- Metrics Cards -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3 class="metric-label">Total Transactions</h3>
+                        <p class="metric-value" id="totalTransactions">0</p>
+                        <span class="metric-change positive">
+                            <i class="fas fa-arrow-up"></i> Live
+                        </span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3 class="metric-label">Flagged Transactions</h3>
+                        <p class="metric-value" id="flaggedTransactions">0</p>
+                        <span class="metric-change" id="fraudRate">0%</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3 class="metric-label">Current Threshold</h3>
+                        <p class="metric-value" id="currentThreshold">0.500</p>
+                        <span class="metric-change">Adaptive</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3 class="metric-label">F1-Score</h3>
+                        <p class="metric-value" id="f1Score">0.000</p>
+                        <span class="metric-change positive">
+                            <i class="fas fa-check"></i> Optimal
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="performance-section">
+                <div class="performance-card">
+                    <h3 class="card-title">Model Performance</h3>
+                    <div class="performance-metrics">
+                        <div class="performance-item">
+                            <span class="performance-label">Precision</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="precisionBar" style="width: 0%"></div>
+                            </div>
+                            <span class="performance-value" id="precisionValue">0.000</span>
+                        </div>
+                        <div class="performance-item">
+                            <span class="performance-label">Recall</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill recall" id="recallBar" style="width: 0%"></div>
+                            </div>
+                            <span class="performance-value" id="recallValue">0.000</span>
+                        </div>
+                        <div class="performance-item">
+                            <span class="performance-label">F1-Score</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill f1" id="f1Bar" style="width: 0%"></div>
+                            </div>
+                            <span class="performance-value" id="f1ValueDetailed">0.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3 class="card-title">Transaction Trends</h3>
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monitoring Section -->
+    <section id="monitoring" class="monitoring-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Transaction Monitoring</h2>
+                <p class="section-subtitle">Submit and monitor transactions in real-time</p>
+            </div>
+
+            <div class="monitoring-layout">
+                <!-- Transaction Input -->
+                <div class="input-panel">
+                    <div class="panel-card">
+                        <h3 class="card-title">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit Transaction
+                        </h3>
+                        <form id="transactionForm" class="transaction-form">
+                            <div class="form-group">
+                                <label for="amount">Transaction Amount</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <input type="number" id="amount" name="amount" step="0.01" required placeholder="Enter amount">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="type">Transaction Type</label>
+                                <select id="type" name="type" required>
+                                    <option value="">Select type</option>
+                                    <option value="PAYMENT">Payment</option>
+                                    <option value="TRANSFER">Transfer</option>
+                                    <option value="CASH_OUT">Cash Out</option>
+                                    <option value="DEBIT">Debit</option>
+                                    <option value="CASH_IN">Cash In</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="oldBalanceOrig">Sender Old Balance</label>
+                                    <input type="number" id="oldBalanceOrig" name="oldBalanceOrig" step="0.01" required placeholder="0.00">
+                                </div>
+                                <div class="form-group">
+                                    <label for="newBalanceOrig">Sender New Balance</label>
+                                    <input type="number" id="newBalanceOrig" name="newBalanceOrig" step="0.01" required placeholder="0.00">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="oldBalanceDest">Receiver Old Balance</label>
+                                    <input type="number" id="oldBalanceDest" name="oldBalanceDest" step="0.01" placeholder="0.00">
+                                </div>
+                                <div class="form-group">
+                                    <label for="newBalanceDest">Receiver New Balance</label>
+                                    <input type="number" id="newBalanceDest" name="newBalanceDest" step="0.01" placeholder="0.00">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-shield-alt"></i>
+                                Analyze Transaction
+                            </button>
+                        </form>
+
+                        <!-- Result Display -->
+                        <div id="resultPanel" class="result-panel" style="display: none;">
+                            <div class="result-header">
+                                <h4>Analysis Result</h4>
+                                <button class="btn-close" onclick="closeResult()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div id="resultContent"></div>
+                        </div>
+                    </div>
+
+                    <!-- Threshold Control -->
+                    <div class="panel-card">
+                        <h3 class="card-title">
+                            <i class="fas fa-cog"></i>
+                            Threshold Control
+                        </h3>
+                        <div class="threshold-control">
+                            <div class="threshold-display">
+                                <span>Current Threshold</span>
+                                <span class="threshold-value" id="thresholdDisplay">0.500</span>
+                            </div>
+                            <input type="range" id="thresholdSlider" min="0" max="1" step="0.01" value="0.5" class="threshold-slider">
+                            <div class="threshold-labels">
+                                <span>0.0 (Lenient)</span>
+                                <span>1.0 (Strict)</span>
+                            </div>
+                            <button class="btn btn-secondary btn-sm" onclick="resetThreshold()">
+                                <i class="fas fa-undo"></i>
+                                Reset to Adaptive
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="transactions-panel">
+                    <div class="panel-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-history"></i>
+                                Recent Transactions
+                            </h3>
+                            <button class="btn btn-sm btn-secondary" onclick="refreshTransactions()">
+                                <i class="fas fa-sync-alt"></i>
+                                Refresh
+                            </button>
+                        </div>
+                        <div class="transactions-list" id="transactionsList">
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>No transactions yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section id="analytics" class="analytics-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Advanced Analytics</h2>
+                <p class="section-subtitle">Deep insights into fraud detection patterns</p>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="chart-card large">
+                    <h3 class="card-title">Transaction Distribution</h3>
+                    <canvas id="distributionChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3 class="card-title">Detection Confidence</h3>
+                    <canvas id="confidenceChart"></canvas>
+                </div>
+
+                <div class="info-card">
+                    <h3 class="card-title">System Information</h3>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <span class="info-label">Algorithm</span>
+                            <span class="info-value">Deep Q-Network (DQN)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Dataset</span>
+                            <span class="info-value">PaySim (6.3M transactions)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Features</span>
+                            <span class="info-value">6 Transaction Features</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Adaptation</span>
+                            <span class="info-value">Real-time Threshold Adjustment</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Frameworks</span>
+                            <span class="info-value">TensorFlow, Stable-Baselines3</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Backend</span>
+                            <span class="info-value">Flask (Python)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>FraudShield AI</h4>
+                    <p>Adaptive Transaction Monitoring using Deep Reinforcement Learning</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Technology</h4>
+                    <ul>
+                        <li>Deep Q-Network (DQN)</li>
+                        <li>Stable-Baselines3</li>
+                        <li>Flask & SQLite</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li>Real-time Detection</li>
+                        <li>Adaptive Thresholds</li>
+                        <li>Performance Metrics</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Built with ❤️ for Financial Security</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FraudShield AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
